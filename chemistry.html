@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chemistry Quiz</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f4f7f6; padding: 20px; }
+        .quiz-container { max-width: 800px; margin: 0 auto; background: white; padding: 30px; border-radius: 10px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); }
+        h1 { text-align: center; color: #2c3e50; }
+        .question { font-weight: bold; margin-top: 20px; color: #34495e; }
+        .options { list-style-type: none; padding: 0; }
+        .options li { margin: 10px 0; }
+        label { display: block; padding: 10px; background-color: #ecf0f1; border-radius: 5px; cursor: pointer; transition: background 0.3s; }
+        label:hover { background-color: #dbe2e6; }
+        input[type="radio"] { margin-right: 10px; }
+        button { display: block; width: 100%; padding: 15px; background-color: #27ae60; color: white; border: none; border-radius: 5px; font-size: 18px; cursor: pointer; margin-top: 30px; }
+        button:hover { background-color: #219150; }
+        #results { margin-top: 20px; text-align: center; font-size: 20px; font-weight: bold; display: none; }
+        .correct { color: #27ae60; }
+        .incorrect { color: #c0392b; }
+    </style>
+</head>
+<body>
+
+<div class="quiz-container">
+    <h1>Chemistry Basics Quiz</h1>
+    <form id="quizForm">
+        <div id="quizQuestions">
+            <!-- Questions will be inserted here by JS -->
+        </div>
+        <button type="button" onclick="calculateScore()">Submit Quiz</button>
+    </form>
+    <div id="results"></div>
+</div>
+
+<script>
+    const quizData = [
+        { q: "What is the chemical symbol for Gold?", a: "Au", options: ["Gd", "Au", "Ag", "Fe"] },
+        { q: "What is the pH of pure water?", a: "7", options: ["5", "6", "7", "8"] },
+        { q: "Which gas is most abundant in Earth's atmosphere?", a: "Nitrogen", options: ["Oxygen", "Carbon Dioxide", "Nitrogen", "Hydrogen"] },
+        { q: "What is the atomic number of Hydrogen?", a: "1", options: ["1", "2", "3", "4"] },
+        { q: "Which element is essential for organic chemistry?", a: "Carbon", options: ["Nitrogen", "Oxygen", "Carbon", "Silicon"] },
+        { q: "What is the formula for table salt?", a: "NaCl", options: ["KCl", "NaCl", "NaOH", "HCl"] },
+        { q: "Which of these is a noble gas?", a: "Helium", options: ["Oxygen", "Helium", "Nitrogen", "Hydrogen"] },
+        { q: "What is the process of a solid turning directly into a gas?", a: "Sublimation", options: ["Evaporation", "Condensation", "Sublimation", "Melting"] },
+        { q: "What is the lightest element?", a: "Hydrogen", options: ["Helium", "Lithium", "Hydrogen", "Oxygen"] },
+        { q: "What type of bond involves sharing electrons?", a: "Covalent", options: ["Ionic", "Covalent", "Metallic", "Hydrogen"] }
+    ];
+
+    function loadQuiz() {
+        const quizContainer = document.getElementById('quizQuestions');
+        quizData.forEach((data, index) => {
+            const questionDiv = document.createElement('div');
+            questionDiv.innerHTML = `
+                <p class="question">${index + 1}. ${data.q}</p>
+                <ul class="options">
+                    ${data.options.map(option => `
+                        <li><label><input type="radio" name="q${index}" value="${option}"> ${option}</label></li>
+                    `).join('')}
+                </ul>
+            `;
+            quizContainer.appendChild(questionDiv);
+        });
+    }
+
+    function calculateScore() {
+        let score = 0;
+        quizData.forEach((data, index) => {
+            const selected = document.querySelector(`input[name="q${index}"]:checked`);
+            if (selected && selected.value === data.a) {
+                score++;
+            }
+        });
+
+        const resultsDiv = document.getElementById('results');
+        resultsDiv.style.display = 'block';
+        resultsDiv.innerHTML = `You scored ${score} out of ${quizData.length}`;
+        resultsDiv.className = score > 7 ? 'correct' : 'incorrect';
+    }
+
+    loadQuiz();
+</script>
+
+</body>
+</html>
+

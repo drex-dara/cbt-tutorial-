@@ -1,0 +1,78 @@
+<a href="physics.html"> </a> 
+
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+
+
+
+
+
+<head>
+    <meta charset="UTF-8"><title>10 Question Math Quiz</title>
+    <style>
+        body { font-family: sans-serif; display: flex; justify-content: center; padding: 20px; }
+        .quiz-container { border: 1px solid #ccc; padding: 20px; border-radius: 8px; width: 350px; text-align: center; }
+        .options { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 15px; }
+        button { padding: 10px; cursor: pointer; }
+        .correct { background-color: #2ecc71; color: white; }
+        .incorrect { background-color: #e74c3c; color: white; }
+        #next-btn { margin-top: 20px; display: none; }
+    </style>
+</head>
+<body>
+<div class="quiz-container">
+    <h2>Math Quiz</h2>
+    <div id="question-text"></div>
+    <div id="answer-buttons" class="options"></div>
+    <button id="next-btn">Next</button>
+    <div id="score-display"></div>
+</div>
+<script>
+    const questions = [
+        { q: "121/11", a: [{text: "10", c: false}, {text: "11", c: true}, {text: "12", c: false}, {text: "9", c: false}] },
+        { q: "60*8", a: [{text: "480", c: true}, {text: "420", c: false}, {text: "500", c: false}, {text: "460", c: false}] },
+        { q: "3+6*(5+4)/3-7", a: [{text: "14", c: true}, {text: "10", c: false}, {text: "16", c: false}, {text: "12", c: false}] },
+        { q: "Sqrt(81)", a: [{text: "7", c: false}, {text: "8", c: false}, {text: "9", c: true}, {text: "10", c: false}] },
+        { q: "40% of 250", a: [{text: "80", c: false}, {text: "100", c: true}, {text: "120", c: false}, {text: "90", c: false}] },
+        { q: "2x-4=10", a: [{text: "6", c: false}, {text: "7", c: true}, {text: "8", c: false}, {text: "5", c: false}] },
+        { q: "5^3", a: [{text: "25", c: false}, {text: "15", c: false}, {text: "125", c: true}, {text: "50", c: false}] },
+        { q: "Prime after 7", a: [{text: "9", c: false}, {text: "10", c: false}, {text: "11", c: true}, {text: "13", c: false}] },
+        { q: "Area: L8, W5", a: [{text: "30", c: false}, {text: "40", c: true}, {text: "35", c: false}, {text: "45", c: false}] },
+        { q: "a=5,b=3, a^2+b^2", a: [{text: "25", c: false}, {text: "34", c: true}, {text: "16", c: false}, {text: "10", c: false}] }
+    ];
+    let currentQ = 0, score = 0;
+    const qText = document.getElementById('question-text'), ansDiv = document.getElementById('answer-buttons'), nextBtn = document.getElementById('next-btn'), scoreDisplay = document.getElementById('score-display');
+    function showQ() {
+        qText.innerText = (currentQ + 1) + ". " + questions[currentQ].q;
+        ansDiv.innerHTML = '';
+        questions[currentQ].a.forEach(a => {
+            const btn = document.createElement('button');
+            btn.innerText = a.text;
+            btn.onclick = () => {
+                btn.classList.add(a.c ? 'correct' : 'incorrect');
+                if (a.c) score++;
+                Array.from(ansDiv.children).forEach(b => b.disabled = true);
+                nextBtn.style.display = 'inline-block';
+            };
+            ansDiv.appendChild(btn);
+        });
+    }
+    nextBtn.onclick = () => {
+        currentQ++;
+        if (currentQ < questions.length) {
+            showQ();
+            nextBtn.style.display = 'none';
+        } else {
+            ansDiv.innerHTML = '';
+            qText.innerText = "Done!";
+            scoreDisplay.innerText = "Score: " + score + "/" + questions.length;
+            nextBtn.style.display = 'none';
+        }
+    };
+    showQ();
+</script>
+</body>
+</html>

@@ -1,0 +1,124 @@
+
+
+
+
+<a href="english.html"> </a> <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>English Quiz</title>
+    <style>
+        body { font-family: sans-serif; background-color: #f0f2f5; display: flex; justify-content: center; padding-top: 50px; }
+        .quiz-container { background: white; padding: 30px; border-radius: 10px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); width: 500px; max-width: 90%; }
+        h2 { text-align: center; color: #333; }
+        .question { font-size: 1.2em; margin-bottom: 20px; font-weight: bold; }
+        .option { display: block; width: 100%; padding: 10px; margin: 10px 0; border: 1px solid #ddd; border-radius: 5px; cursor: pointer; text-align: left; background: white; transition: 0.3s; }
+        .option:hover { background-color: #e9ecef; }
+        .option.correct { background-color: #d4edda; border-color: #c3e6cb; }
+        .option.incorrect { background-color: #f8d7da; border-color: #f5c6cb; }
+        #next-btn { display: none; width: 100%; padding: 10px; background-color: #007bff; color: white; border: none; border-radius: 5px; cursor: pointer; margin-top: 20px; }
+        #next-btn:hover { background-color: #0056b3; }
+        #result { text-align: center; font-size: 1.5em; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+<div class="quiz-container">
+    <h2>English Grammar Quiz</h2>
+    <div id="quiz">
+        <div class="question" id="question">Question text</div>
+        <div id="options">
+            <button class="option">Option 1</button>
+            <button class="option">Option 2</button>
+            <button class="option">Option 3</button>
+            <button class="option">Option 4</button>
+        </div>
+        <button id="next-btn">Next Question</button>
+    </div>
+    <div id="result" style="display:none;"></div>
+</div>
+
+<script>
+    const quizData = [
+        { q: "She ___ to the library every Friday.", a: ["go", "goes", "going", "gone"], correct: "goes" },
+        { q: "Which sentence is correct?", a: ["He don't know.", "He not know.", "He doesn't know.", "He not knows."], correct: "He doesn't know." },
+        { q: "Identify the noun: The quick brown fox jumps.", a: ["quick", "jumps", "brown", "fox"], correct: "fox" },
+        { q: "I have been waiting ___ 3 o'clock.", a: ["for", "since", "at", "by"], correct: "since" },
+        { q: "That is the girl ___ won the competition.", a: ["which", "who", "whom", "whose"], correct: "who" },
+        { q: "They ___ soccer when it started raining.", a: ["are playing", "played", "were playing", "play"], correct: "were playing" },
+        { q: "She is the ___ person in the room.", a: ["intelligent", "more intelligent", "most intelligent", "intelligentest"], correct: "most intelligent" },
+        { q: "What is the synonym of 'Happy'?", a: ["Sad", "Joyful", "Angry", "Tired"], correct: "Joyful" },
+        { q: "Neither Sarah ___ John wanted to go.", a: ["or", "and", "nor", "but"], correct: "nor" },
+        { q: "I would have passed if I ___ harder.", a: ["studied", "had studied", "study", "would study"], correct: "had studied" }
+    ];
+
+    let currentQuestionIndex = 0;
+    let score = 0;
+
+    const questionEl = document.getElementById("question");
+    const optionsEl = document.getElementById("options");
+    const nextBtn = document.getElementById("next-btn");
+    const resultEl = document.getElementById("result");
+    const quizEl = document.getElementById("quiz");
+
+    function loadQuestion() {
+        resetState();
+        let currentQ = quizData[currentQuestionIndex];
+        questionEl.innerText = (currentQuestionIndex + 1) + ". " + currentQ.q;
+
+        currentQ.a.forEach(answer => {
+            const button = document.createElement("button");
+            button.innerText = answer;
+            button.classList.add("option");
+            button.onclick = () => selectAnswer(button, answer);
+            optionsEl.appendChild(button);
+        });
+    }
+
+    function resetState() {
+        nextBtn.style.display = "none";
+        while (optionsEl.firstChild) {
+            optionsEl.removeChild(optionsEl.firstChild);
+        }
+    }
+
+    function selectAnswer(button, selectedAnswer) {
+        const correct = quizData[currentQuestionIndex].correct;
+        if (selectedAnswer === correct) {
+            score++;
+            button.classList.add("correct");
+        } else {
+            button.classList.add("incorrect");
+            // Highlight correct answer
+            Array.from(optionsEl.children).forEach(btn => {
+                if(btn.innerText === correct) btn.classList.add("correct");
+            });
+        }
+        
+        // Disable all buttons after selection
+        Array.from(optionsEl.children).forEach(btn => btn.disabled = true);
+        nextBtn.style.display = "block";
+    }
+
+    nextBtn.onclick = () => {
+        currentQuestionIndex++;
+        if (currentQuestionIndex < quizData.length) {
+            loadQuestion();
+        } else {
+            showResult();
+        }
+    };
+
+    function showResult() {
+        quizEl.style.display = "none";
+        resultEl.style.display = "block";
+        resultEl.innerText = `You scored ${score} out of ${quizData.length}!`;
+    }
+
+    loadQuestion();
+</script>
+
+</body>
+</html>
+
